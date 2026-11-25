@@ -1,0 +1,1 @@
+- [Editorial scope](editorial-scope.md) — homepage-first fashion magazine, not a conventional store; future commerce and styling remain honest placeholders.
