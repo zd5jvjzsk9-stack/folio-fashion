@@ -9,7 +9,7 @@ const NAV = [
   { label: 'Account', href: '/account' },
 ];
 
-export function SiteHeader() {
+export function SiteHeader({ overlay = false }: { overlay?: boolean }) {
   const [open, setOpen] = useState(false);
   const [location] = useLocation();
   const menuId = useId();
@@ -44,8 +44,8 @@ export function SiteHeader() {
   };
 
   return (
-    <header className="folio-shell relative z-20 flex items-center justify-between py-3" data-testid="header-site">
-      <Link href="/" className="folio-focus inline-flex min-h-[44px] items-center folio-display text-[1.75rem]" aria-label="FOLIO, home" data-testid="link-wordmark">
+    <header className={`folio-shell z-20 flex items-center justify-between py-3 ${overlay ? 'folio-header-overlay' : 'relative'}`} data-testid="header-site">
+      <Link href="/" className="folio-header-ink folio-focus inline-flex min-h-[44px] items-center folio-display text-[1.75rem]" aria-label="FOLIO, home" data-testid="link-wordmark">
         FOLIO
       </Link>
       <div ref={wrapRef} className="relative">
@@ -56,7 +56,7 @@ export function SiteHeader() {
           aria-controls={menuId}
           aria-label={open ? 'Close menu' : 'Open menu'}
           onClick={() => setOpen((o) => !o)}
-          className="folio-focus group inline-flex h-[44px] w-[44px] flex-col items-center justify-center gap-[6px]"
+          className={`folio-focus group inline-flex h-[44px] w-[44px] flex-col items-center justify-center gap-[6px] ${overlay ? 'folio-header-ink' : ''}`}
           data-testid="button-menu"
         >
           <span className={`block h-px w-6 bg-foreground transition-transform duration-150 ${open ? 'translate-y-[3.5px] rotate-45' : ''}`} />
