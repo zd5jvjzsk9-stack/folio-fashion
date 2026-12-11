@@ -474,6 +474,8 @@ html { scroll-behavior: auto; }
 body { font-family: var(--folio-font-ui); }
 
 .folio-shell { width: 100%; max-width: var(--folio-max-width); margin-inline: auto; padding-inline: var(--folio-gutter); }
+.hero-cover { width: 100%; }
+.hero-stage { width: 100%; }
 .folio-ui { font-family: var(--folio-font-ui); font-size: var(--folio-text-xs); letter-spacing: var(--folio-tracking-ui); text-transform: uppercase; }
 .folio-display { font-family: var(--folio-font-display); font-weight: 400; letter-spacing: -0.01em; line-height: 0.95; }
 

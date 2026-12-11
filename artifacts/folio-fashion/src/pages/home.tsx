@@ -7,13 +7,13 @@ export default function Home() {
   const list = sortedBrands();
   return (
     <>
-      <section aria-label="Cover" className="folio-shell pt-[var(--folio-space-4)]" data-testid="section-hero">
+      <section aria-label="Cover" className="hero-cover pt-[var(--folio-space-4)]" data-testid="section-hero">
         <h1 className="sr-only">FOLIO, a magazine and boutique for independent designers</h1>
-        <div className="folio-grid">
-          <div className="col-span-12 md:col-start-3 md:col-span-7 lg:col-start-4 lg:col-span-6">
-            <EditorialImage desktop={hero.desktop} mobile={hero.mobile} alt={hero.alt} priority className="hero-art" testId="img-hero" />
-          </div>
-          <p className="folio-ui col-span-12 mt-3 text-muted-foreground md:col-start-10 md:col-span-3 md:row-start-1 md:mt-0 md:self-end" data-testid="text-hero-caption">
+        <div className="hero-stage">
+          <EditorialImage desktop={hero.desktop} mobile={hero.mobile} alt={hero.alt} priority className="hero-art" testId="img-hero" />
+        </div>
+        <div className="folio-shell mt-3 flex justify-end">
+          <p className="folio-ui w-full text-left text-muted-foreground md:text-right" data-testid="text-hero-caption">
             {hero.caption}
           </p>
         </div>
