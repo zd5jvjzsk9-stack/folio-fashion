@@ -37,6 +37,7 @@ export function BrandSection({ brand, index }: { brand: Brand; index: number }) 
             mobile={brand.mobileImage}
             alt={`${brand.name}: ${brand.alt}`}
             href={brand.destination}
+            priority={index === 0}
             testId={`img-brand-${brand.id}`}
           />
         </div>
