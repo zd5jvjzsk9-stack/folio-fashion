@@ -1,0 +1,90 @@
+import { useEffect, useId, useRef, useState } from 'react';
+import { Link, useLocation } from 'wouter';
+
+const NAV = [
+  { label: 'Home', href: '/' },
+  { label: 'Shop', href: '/shop' },
+  { label: 'Designers', href: '/designers' },
+  { label: 'Styling Room', href: '/styling-room' },
+  { label: 'Account', href: '/account' },
+];
+
+export function SiteHeader({ overlay = false }: { overlay?: boolean }) {
+  const [open, setOpen] = useState(false);
+  const [location] = useLocation();
+  const menuId = useId();
+  const wrapRef = useRef<HTMLDivElement>(null);
+  const buttonRef = useRef<HTMLButtonElement>(null);
+  const firstLinkRef = useRef<HTMLAnchorElement>(null);
+
+  useEffect(() => { setOpen(false); }, [location]);
+
+  useEffect(() => {
+    if (!open) return;
+    firstLinkRef.current?.focus();
+    const onDown = (e: PointerEvent) => {
+      if (wrapRef.current && !wrapRef.current.contains(e.target as Node)) setOpen(false);
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') { setOpen(false); buttonRef.current?.focus(); }
+    };
+    document.addEventListener('pointerdown', onDown);
+    document.addEventListener('keydown', onKey);
+    return () => { document.removeEventListener('pointerdown', onDown); document.removeEventListener('keydown', onKey); };
+  }, [open]);
+
+  const onMenuKey = (e: React.KeyboardEvent<HTMLUListElement>) => {
+    const links = Array.from(e.currentTarget.querySelectorAll('a'));
+    const i = links.indexOf(document.activeElement as HTMLAnchorElement);
+    if (e.key === 'ArrowDown') { e.preventDefault(); links[(i + 1) % links.length]?.focus(); }
+    if (e.key === 'ArrowUp') { e.preventDefault(); links[(i - 1 + links.length) % links.length]?.focus(); }
+    if (e.key === 'Home') { e.preventDefault(); links[0]?.focus(); }
+    if (e.key === 'End') { e.preventDefault(); links[links.length - 1]?.focus(); }
+    if (e.key === 'Tab' && !e.shiftKey && i === links.length - 1) setOpen(false);
+  };
+
+  return (
+    <header className={`folio-shell z-20 flex items-center justify-between py-3 ${overlay ? 'folio-header-overlay' : 'relative'}`} data-testid="header-site">
+      <Link href="/" className="folio-header-ink folio-focus inline-flex min-h-[44px] items-center folio-display text-[1.75rem]" aria-label="FOLIO, home" data-testid="link-wordmark">
+        FOLIO
+      </Link>
+      <div ref={wrapRef} className="relative">
+        <button
+          ref={buttonRef}
+          type="button"
+          aria-expanded={open}
+          aria-controls={menuId}
+          aria-label={open ? 'Close menu' : 'Open menu'}
+          onClick={() => setOpen((o) => !o)}
+          className={`folio-focus group inline-flex h-[44px] w-[44px] flex-col items-center justify-center gap-[6px] ${overlay ? 'folio-header-ink' : ''}`}
+          data-testid="button-menu"
+        >
+          <span className={`block h-px w-6 bg-foreground transition-transform duration-150 ${open ? 'translate-y-[3.5px] rotate-45' : ''}`} />
+          <span className={`block h-px w-6 bg-foreground transition-transform duration-150 ${open ? '-translate-y-[3.5px] -rotate-45' : ''}`} />
+        </button>
+        <nav id={menuId} aria-label="Primary" hidden={!open} className="absolute right-0 top-full mt-1 w-56 border border-[color:var(--folio-border-color)] bg-popover">
+          <ul onKeyDown={onMenuKey} className="py-1">
+            {NAV.map((item, i) => {
+              const current = item.href === '/' ? location === '/' : location.startsWith(item.href);
+              return (
+                <li key={item.href}>
+                  <Link
+                    href={item.href}
+                    ref={i === 0 ? firstLinkRef : undefined}
+                    aria-current={current ? 'page' : undefined}
+                    onClick={() => setOpen(false)}
+                    className="folio-ui flex min-h-[44px] items-center justify-between px-4 outline-none hover:bg-muted focus-visible:bg-muted focus-visible:underline aria-[current=page]:text-foreground text-foreground/75"
+                    data-testid={`link-nav-${item.href.replace(/\//g, '') || 'home'}`}
+                  >
+                    {item.label}
+                    {current && <span aria-hidden="true">&middot;</span>}
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+        </nav>
+      </div>
+    </header>
+  );
+}

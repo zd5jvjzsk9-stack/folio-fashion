@@ -1,0 +1,28 @@
+kind = "web"
+previewPath = "/"
+title = "FOLIO — Independent Fashion"
+description = "An independent fashion editorial storefront with surreal original imagery, asymmetric brand stories, and clear coming-soon destinations."
+version = "1.0.0"
+id = "artifacts/folio-fashion"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 24274
+
+[services.development]
+run = "pnpm --filter @workspace/folio-fashion run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/folio-fashion", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/folio-fashion/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "24274"
+BASE_PATH = "/"

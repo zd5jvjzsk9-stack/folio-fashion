@@ -1,0 +1,35 @@
+# FOLIO — frontend
+
+Presentation-first homepage for FOLIO, a fashion magazine / independent multibrand boutique. Frontend only; no backend, catalog, auth, cart or checkout.
+
+## Architecture
+- `src/App.tsx` — Wouter router using `import.meta.env.BASE_URL` as base (prefix-aware). Routes: `/`, `/shop`, `/designers`, `/designers/:id`, `/styling-room`, `/account`, 404.
+- `src/components/folio/layout.tsx` — skip link, header, `<main>`, footer landmarks.
+- `src/components/folio/site-header.tsx` — normal (non-sticky) header: wordmark left, hamburger right, dropdown nav beneath button. Closes on toggle, outside pointer, Escape (returns focus to button), selection and route change. `aria-expanded`/`aria-controls`/`aria-current`, arrow/Home/End keys, 44px targets.
+- `src/components/folio/editorial-image.tsx` — `<picture>` with separate mobile/desktop source, aspect ratio and focal point; eager + `fetchpriority=high` for the hero, lazy otherwise; text fallback on load error; whole image is a labelled link.
+- `src/components/folio/brand-section.tsx` — renders one brand from config onto a 12-col grid using size/alignment/spacing.
+- `src/pages/home.tsx` — hero collage then brand sections sorted by `sortPosition`.
+- `src/pages/coming-soon.tsx` — honest placeholders for future routes and `/designers/:id`.
+
+## Editing data
+- Brands: `src/data/brands.ts` (typed `Brand`: id, name, origin, desktopImage/mobileImage {src, aspect, focus}, alt, destination, size `small|medium|large|full`, alignment `left|center|right`, spacing `tight|normal|generous|vast`, sortPosition, showCopy, copy, optional collection). Add an object; no UI changes needed.
+- Hero: `src/data/hero.ts`.
+
+## Tokens
+All `--folio-*` variables at the bottom of `src/index.css`: type (fonts, sizes, tracking), spacing scale, max width, gutter, grid columns/gap, border, timing, touch target. Palette is the neutral HSL block in `:root`. Reduced motion disables transitions.
+
+## Assets and provenance
+All imagery is original AI-generated art (Replit image generation) created for this project; brands are fictional. Source PNGs are in `attached_assets/generated_images/` (git-ignored). Optimized WebP copies (~80 KB each, 1024px, quality 78) are in `public/images/`.
+
+To replace: drop new art in, then
+`magick in.png -resize '1800x1800>' -strip -quality 78 public/images/name.webp`
+and update the `src` in the data file.
+
+## Verification and current limitations
+- TypeScript check passed. The development server starts successfully.
+- Desktop (1440px) and mobile (390px) opening layouts were visually inspected. The mobile hero uses its own composition. Responsive grid spans stay within twelve columns.
+- Source-level accessibility checks cover semantic landmarks, skip link, image-link names, visible focus, 44px navigation targets, Escape/outside-click/selection dismissal, and reduced-motion styles. Browser zoom is allowed.
+- Keyboard interaction and screen-reader behavior have not had an automated end-to-end or assistive-technology audit.
+- Below-the-fold images are intentionally lazy-loaded; a full-page screenshot may capture their reserved space before loading.
+- Original artwork is 1024px and can soften on large high-density displays. Brand images currently share source files across breakpoints with configurable crops; replace mobile sources independently when desired.
+- Fonts currently use Google Fonts with local system fallbacks. No commerce, accounts, payments, or 3D room is implemented.
