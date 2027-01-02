@@ -12,7 +12,7 @@ Presentation-first homepage for FOLIO, a fashion magazine / independent multibra
 - `src/pages/coming-soon.tsx` — honest placeholders for future routes and `/designers/:id`.
 
 ## Editing data
-- Brands: `src/data/brands.ts` (typed `Brand`: id, name, origin, desktopImage/mobileImage {src, aspect, focus}, alt, destination, size `small|medium|large|full`, alignment `left|center|right`, spacing `tight|normal|generous|vast`, sortPosition, showCopy, copy, optional collection). Add an object; no UI changes needed.
+- Brands: `src/data/brands.ts` (typed `Brand`: id, name, origin, desktopImage/mobileImage {src, aspect, focus}, alt, destination, size `small|medium|large|full`, alignment `left|center|right`, spacing `tight|normal|generous|vast`, sortPosition, optional copy and collection — kept as data, not shown on the homepage). Add an object; no UI changes needed.
 - Hero: `src/data/hero.ts`.
 
 ## Tokens

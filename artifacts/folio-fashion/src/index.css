@@ -493,22 +493,6 @@ body { font-family: var(--folio-font-ui); }
 }
 .folio-header-overlay .folio-header-ink span { background-color: currentColor; }
 .hero-stage { position: relative; }
-.hero-caption {
-  position: absolute;
-  right: var(--folio-gutter);
-  bottom: var(--folio-gutter);
-  z-index: 10;
-  color: #fff;
-  mix-blend-mode: difference;
-}
-@media (max-width: 767px) {
-  .hero-caption {
-    right: auto;
-    left: var(--folio-gutter);
-    max-width: 40%;
-    line-height: 1.5;
-  }
-}
 .folio-ui { font-family: var(--folio-font-ui); font-size: var(--folio-text-xs); letter-spacing: var(--folio-tracking-ui); text-transform: uppercase; }
 .folio-display { font-family: var(--folio-font-display); font-weight: 400; letter-spacing: -0.01em; line-height: 0.95; }
 

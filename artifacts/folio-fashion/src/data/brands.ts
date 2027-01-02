@@ -37,7 +37,6 @@ export interface Brand {
   /** Vertical whitespace above the section */
   spacing: BrandSpacing;
   sortPosition: number;
-  showCopy: boolean;
   copy?: string;
   collection?: BrandCollection;
 }
@@ -55,7 +54,6 @@ export const brands: Brand[] = [
     alignment: 'right',
     spacing: 'generous',
     sortPosition: 1,
-    showCopy: true,
     copy: 'Garments cut from a single sheet, folded until they hold a body.',
     collection: { title: 'Paper Weight', season: 'Autumn Winter 26' },
   },
@@ -71,7 +69,6 @@ export const brands: Brand[] = [
     alignment: 'center',
     spacing: 'vast',
     sortPosition: 2,
-    showCopy: true,
     copy: 'Raw silk, left in the sun until the colour gives up.',
     collection: { title: 'Salt Season', season: 'Resort 26' },
   },
@@ -87,7 +84,6 @@ export const brands: Brand[] = [
     alignment: 'left',
     spacing: 'generous',
     sortPosition: 3,
-    showCopy: false,
   },
   {
     id: 'mauna',
@@ -101,7 +97,6 @@ export const brands: Brand[] = [
     alignment: 'center',
     spacing: 'vast',
     sortPosition: 4,
-    showCopy: true,
     copy: 'Hand-knit volumes, one maker per piece, eleven weeks each.',
     collection: { title: 'Fog Index', season: 'Autumn Winter 26' },
   },

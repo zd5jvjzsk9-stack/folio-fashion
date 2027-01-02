@@ -15,23 +15,19 @@ const SPACE: Record<Brand['spacing'], string> = {
   tight: 'pt-[var(--folio-space-4)]', normal: 'pt-[var(--folio-space-5)]', generous: 'pt-[var(--folio-space-6)]', vast: 'pt-[var(--folio-space-7)]',
 };
 
-export function BrandSection({ brand, index }: { brand: Brand; index: number }) {
+export function BrandSection({ brand }: { brand: Brand }) {
   const headingId = `brand-${brand.id}`;
-  const copyRight = brand.alignment === 'left' || (brand.alignment === 'center' && index % 2 === 0);
   const span = SPAN[brand.size][brand.alignment];
   // Eleven columns starting at four would create implicit columns on phones.
   const mobileStart = brand.size === 'medium' && brand.alignment === 'right'
     ? 'col-start-2'
     : brand.size === 'small' || brand.size === 'medium' ? MOBILE_START[brand.alignment] : '';
-  const copyCol = brand.size === 'full' || brand.size === 'large'
-    ? (copyRight ? 'md:col-start-9 md:col-span-4' : 'md:col-start-1 md:col-span-4')
-    : brand.alignment === 'right' ? 'md:col-start-1 md:col-span-4 md:row-start-1 md:self-end' : 'md:col-start-8 md:col-span-4 md:row-start-1 md:self-end';
-  const alignCopy = brand.alignment === 'left' && (brand.size === 'small' || brand.size === 'medium') ? 'md:col-start-7 md:col-span-4 md:row-start-1 md:self-end' : copyCol;
 
   return (
     <section aria-labelledby={headingId} className={`folio-shell ${SPACE[brand.spacing]}`} data-testid={`section-brand-${brand.id}`}>
-      <div className="folio-grid gap-y-5">
-        <div className={`${MOBILE[brand.size]} ${mobileStart} ${span} md:row-start-1`}>
+      <h2 id={headingId} className="sr-only">{brand.name}</h2>
+      <div className="folio-grid">
+        <div className={`${MOBILE[brand.size]} ${mobileStart} ${span}`}>
           <EditorialImage
             desktop={brand.desktopImage}
             mobile={brand.mobileImage}
@@ -39,20 +35,6 @@ export function BrandSection({ brand, index }: { brand: Brand; index: number }) 
             href={brand.destination}
             testId={`img-brand-${brand.id}`}
           />
-        </div>
-        <div className={`col-span-12 ${brand.size === 'small' || brand.size === 'medium' ? alignCopy : copyCol} ${brand.size === 'full' || brand.size === 'large' ? 'md:row-start-2' : ''} flex flex-col gap-3`}>
-          <p className="folio-ui text-muted-foreground">
-            <span>{String(index + 1).padStart(2, '0')}</span>
-            <span aria-hidden="true"> / </span>
-            <span>{brand.origin}</span>
-          </p>
-          <h2 id={headingId} className="folio-display text-[length:var(--folio-text-lg)]" data-testid={`text-brand-name-${brand.id}`}>{brand.name}</h2>
-          {brand.collection && (
-            <p className="folio-ui"><em className="not-italic">{brand.collection.title}</em> <span className="text-muted-foreground">&mdash; {brand.collection.season}</span></p>
-          )}
-          {brand.showCopy && brand.copy && (
-            <p className="max-w-[34ch] font-[family-name:var(--folio-font-display)] text-[length:var(--folio-text-md)] italic leading-snug text-foreground/80">{brand.copy}</p>
-          )}
         </div>
       </div>
     </section>
