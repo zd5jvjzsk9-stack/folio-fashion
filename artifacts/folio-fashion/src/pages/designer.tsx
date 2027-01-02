@@ -1,4 +1,4 @@
-import { useParams } from 'wouter';
+import { Link, useParams } from 'wouter';
 import { getBrand } from '@/data/brands';
 import { asset } from '@/data/hero';
 import { formatPrice, getProducts } from '@/data/products';
@@ -20,11 +20,13 @@ export default function Designer() {
       <ul className="grid grid-cols-2 gap-x-[var(--folio-grid-gap)] gap-y-[var(--folio-space-4)] md:grid-cols-3 lg:grid-cols-4" data-testid="grid-products">
         {products.map((p) => (
           <li key={p.id} data-testid={`card-product-${p.id}`}>
-            <div className="folio-frame aspect-[3/4]">
-              {p.image && <img src={asset(p.image)} alt={p.name} loading="lazy" />}
-            </div>
-            <h2 className="folio-ui mt-3">{p.name}</h2>
-            <p className="folio-ui mt-1 text-muted-foreground">{formatPrice(p.price)}</p>
+            <Link href={`/designers/${brand.id}/${p.id}`} className="folio-focus group block">
+              <div className="folio-frame aspect-[3/4] transition-opacity group-hover:opacity-80">
+                {p.images?.[0] && <img src={asset(p.images[0])} alt="" loading="lazy" />}
+              </div>
+              <h2 className="folio-ui mt-3">{p.name}</h2>
+              <p className="folio-ui mt-1 text-muted-foreground">{formatPrice(p.price)}</p>
+            </Link>
           </li>
         ))}
       </ul>

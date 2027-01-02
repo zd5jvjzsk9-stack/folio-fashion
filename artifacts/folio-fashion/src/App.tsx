@@ -3,9 +3,11 @@ import { ErrorBoundary } from '@/components/error-boundary';
 import NotFound from '@/pages/not-found';
 import Home from '@/pages/home';
 import Designer from '@/pages/designer';
+import ProductPage from '@/pages/product';
 import { ComingSoon } from '@/pages/coming-soon';
 import { Layout } from '@/components/folio/layout';
 import { getBrand } from '@/data/brands';
+import { getProduct } from '@/data/products';
 import { Route, Switch, useLocation, Router as WouterRouter } from 'wouter';
 
 function Router() {
@@ -17,6 +19,7 @@ function Router() {
           <Route path="/shop">{() => <ComingSoon section="shop" />}</Route>
           <Route path="/designers">{() => <ComingSoon section="designers" />}</Route>
           <Route path="/designers/:id" component={Designer} />
+          <Route path="/designers/:id/:productId" component={ProductPage} />
           <Route path="/styling-room">{() => <ComingSoon section="styling-room" />}</Route>
           <Route path="/account">{() => <ComingSoon section="account" />}</Route>
           <Route component={NotFound} />
@@ -42,8 +45,11 @@ function ScrollTop() {
       '/styling-room': 'Styling Room — Coming soon',
       '/account': 'Account — Coming soon',
     };
-    const brand = location.startsWith('/designers/') ? getBrand(location.split('/')[2] ?? '') : undefined;
-    const name = titles[location] ?? (brand ? brand.name : 'Page not found');
+    const [, root, brandId = '', productId] = location.split('/');
+    const brand = root === 'designers' ? getBrand(brandId) : undefined;
+    const product = brand && productId ? getProduct(brand.id, productId) : undefined;
+    const pageName = product ? `${brand?.name}, ${product.name}` : productId ? undefined : brand?.name;
+    const name = titles[location] ?? pageName ?? 'Page not found';
     const title = `FOLIO — ${name}`;
     const description = location === '/'
       ? 'An independent fashion magazine and boutique. Discover four fictional designers through original editorial art.'

@@ -11,11 +11,12 @@ Presentation-first homepage for FOLIO, a fashion magazine / independent multibra
 - `src/pages/home.tsx` — full-viewport hero pinned with `position: sticky`, then a `.cover-sheet` with the brand sections (sorted by `sortPosition`) that slides up over it on scroll. `src/hooks/use-cover-snap.ts` completes that slide after a small scroll in either direction.
 - `src/pages/coming-soon.tsx` — honest placeholders for future routes.
 - `src/pages/designer.tsx` — brand shop page (`/designers/:id`): product grid, 2/3/4 columns. Every homepage photo, the hero included, links to one.
+- `src/pages/product.tsx` — product detail (`/designers/:id/:productId`): photo gallery, size choice, info sections. The buy button is disabled until a cart exists.
 
 ## Editing data
 - Brands: `src/data/brands.ts` (typed `Brand`: id, name, origin, desktopImage/mobileImage {src, aspect, focus}, alt, destination, size `small|medium|large|full`, alignment `left|center|right`, spacing `tight|normal|generous|vast`, sortPosition, optional copy and collection — kept as data, not shown on the homepage). Add an object; no UI changes needed.
 - Hero: `src/data/hero.ts` (`destination` is the brand page it opens).
-- Products: `src/data/products.ts`, per brand id. Currently all placeholders with empty image frames; no product detail, cart or checkout.
+- Products: `src/data/products.ts`, per brand id. Currently all placeholders with empty image frames; no cart or checkout.
 
 ## Tokens
 All `--folio-*` variables at the bottom of `src/index.css`: type (fonts, sizes, tracking), spacing scale, max width, gutter, grid columns/gap, border, timing, touch target. Palette is the neutral HSL block in `:root`. Reduced motion disables transitions.
