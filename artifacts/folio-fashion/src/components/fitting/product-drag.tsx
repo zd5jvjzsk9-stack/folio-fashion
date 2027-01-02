@@ -1,63 +1,82 @@
 import { createContext, type PointerEvent as ReactPointerEvent, type ReactNode, useContext, useEffect, useMemo, useRef, useState } from 'react';
+import { X } from 'lucide-react';
 import { Link, useLocation } from 'wouter';
 import type { Product } from '@/data/products';
 import { useI18n } from '@/lib/i18n';
-import { useBag } from '@/lib/bag';
+import { type BagEntry, useBag } from '@/lib/bag';
 import { GarmentThumb } from './garment';
 import { Mannequin } from './mannequin';
 
 const MOUSE_DISTANCE = 6;
 const TOUCH_SLOP = 10;
 const LONG_PRESS = 280;
-const DOCK_STAYS = 4000;
 
-interface Payload { brandId: string; product: Product; size: string }
+interface Payload {
+  brandId: string;
+  product: Product;
+  size: string;
+  /** Bag key, when the garment is being dragged off the mannequin. */
+  wornKey?: string;
+}
 interface Pending extends Payload { pointerId: number; x: number; y: number; timer?: number }
 interface Drag {
   press: (e: ReactPointerEvent, payload: Payload) => void;
   /** Adds without dragging (buttons, keyboard) and shows the result on the mannequin. */
   addToBag: (payload: Payload) => void;
+  dragged: Payload | null;
+  over: boolean;
+}
+
+export const FITTING_ZONE = { 'data-fitting-zone': '' };
+
+function isOverZone({ x, y }: { x: number; y: number }) {
+  const r = document.querySelector('[data-fitting-zone]')?.getBoundingClientRect();
+  return !!r && x >= r.left && x <= r.right && y >= r.top && y <= r.bottom;
 }
 
 const DragContext = createContext<Drag | null>(null);
 
 /**
- * Lets products be dragged onto the mannequin. Mouse drags start on movement;
- * touch drags start after a long press so that swipes still scroll the page.
+ * Lets products be dragged onto the mannequin, which puts them in the bag, and
+ * worn garments be dragged off it, which removes them. Mouse drags start on
+ * movement; touch drags after a long press, so that swipes still scroll.
+ * The drop area is the element marked with FITTING_ZONE: the dock, or the
+ * mannequin panel on the bag page.
  */
 export function ProductDragProvider({ children }: { children: ReactNode }) {
   const bag = useBag();
   const { t, pick } = useI18n();
   const [location] = useLocation();
   const [dragged, setDragged] = useState<Payload | null>(null);
-  const [added, setAdded] = useState<Payload | null>(null);
+  const [docked, setDocked] = useState(false);
+  const [message, setMessage] = useState('');
   const [over, setOver] = useState(false);
   const pending = useRef<Pending | null>(null);
   const active = useRef<Payload | null>(null);
   const point = useRef({ x: 0, y: 0 });
   const ghost = useRef<HTMLDivElement>(null);
-  const dock = useRef<HTMLElement>(null);
 
   const addToBag = (p: Payload) => {
     bag.add(p.brandId, p.product.id, p.size);
-    setAdded({ ...p });
+    setDocked(true);
+    setMessage(t.added(pick(p.product.name), p.size));
   };
-  const addRef = useRef(addToBag);
-  addRef.current = addToBag;
+  const drop = (p: Payload, inside: boolean) => {
+    if (!p.wornKey) {
+      if (inside) addToBag(p);
+    } else if (!inside) {
+      bag.remove(p.wornKey);
+      setMessage(t.removed(pick(p.product.name)));
+    }
+  };
+  const dropRef = useRef(drop);
+  dropRef.current = drop;
 
-  useEffect(() => { setAdded(null); }, [location]);
-  useEffect(() => {
-    if (!added) return;
-    const t = window.setTimeout(() => setAdded(null), DOCK_STAYS);
-    return () => window.clearTimeout(t);
-  }, [added]);
+  // The dock stays while browsing brands and products.
+  const canDock = location.startsWith('/designers/');
+  useEffect(() => { if (!canDock) setDocked(false); }, [canDock]);
 
   useEffect(() => {
-    const isOver = () => {
-      const r = dock.current?.getBoundingClientRect();
-      const { x, y } = point.current;
-      return !!r && x >= r.left && x <= r.right && y >= r.top && y <= r.bottom;
-    };
     const place = () => {
       if (ghost.current) ghost.current.style.transform = `translate(${point.current.x}px, ${point.current.y}px) translate(-50%, -50%)`;
     };
@@ -80,14 +99,14 @@ export function ProductDragProvider({ children }: { children: ReactNode }) {
         return;
       }
       place();
-      setOver(isOver());
+      setOver(isOverZone(point.current));
     };
     const onUp = (e: PointerEvent) => {
       if (e.pointerId !== pending.current?.pointerId) return;
       const payload = active.current;
       if (payload) {
         point.current = { x: e.clientX, y: e.clientY };
-        if (isOver()) addRef.current(payload);
+        dropRef.current(payload, isOverZone(point.current));
         // The release must not also open the product link it started on.
         const swallow = (c: MouseEvent) => { c.preventDefault(); c.stopPropagation(); };
         window.addEventListener('click', swallow, { capture: true, once: true });
@@ -121,10 +140,10 @@ export function ProductDragProvider({ children }: { children: ReactNode }) {
 
   function begin() {
     if (!pending.current) return;
-    const { brandId, product, size } = pending.current;
-    active.current = { brandId, product, size };
+    const { brandId, product, size, wornKey } = pending.current;
+    active.current = { brandId, product, size, wornKey };
     window.getSelection()?.removeAllRanges();
-    setAdded(null);
+    setOver(isOverZone(point.current));
     setDragged(active.current);
   }
 
@@ -141,26 +160,34 @@ export function ProductDragProvider({ children }: { children: ReactNode }) {
   const api = useMemo<Drag>(() => ({
     press: (e, p) => fns.current.press(e, p),
     addToBag: (p) => fns.current.addToBag(p),
-  }), []);
+    dragged,
+    over,
+  }), [dragged, over]);
 
-  // The bag page already shows the mannequin.
-  const open = location !== '/bag' && (dragged || added);
+  const pinned = docked && canDock;
+  const removing = !!dragged?.wornKey && !over;
   return (
     <DragContext.Provider value={api}>
-      {children}
-      <p className="sr-only" role="status">{added ? t.added(pick(added.product.name), added.size) : ''}</p>
-      {open && (
-        <aside ref={dock} aria-label={t.bag} className={`fitting-dock ${over ? 'is-over' : ''}`} data-testid="dock-bag">
-          <Mannequin className="min-h-0 w-full flex-1" />
-          {added
+      <div className={pinned ? 'is-docked' : undefined}>{children}</div>
+      <p className="sr-only" role="status">{message}</p>
+      {canDock && (dragged || docked) && (
+        <aside {...FITTING_ZONE} aria-label={t.bag} className={`fitting-dock ${dragged && over ? 'is-over' : ''}`} data-testid="dock-bag">
+          {pinned && (
+            <button type="button" onClick={() => setDocked(false)} aria-label={t.closeBag} className="folio-focus absolute right-2 top-2 z-10 inline-flex h-[44px] w-[44px] items-center justify-center" data-testid="button-close-dock">
+              <X aria-hidden="true" size={20} strokeWidth={1} />
+            </button>
+          )}
+          <FittingMannequin className="min-h-0 w-full flex-1" />
+          <FittingHint className="py-2" />
+          {pinned && !dragged
             ? <Link href="/bag" className="folio-ui folio-focus flex min-h-[48px] w-full items-center justify-center bg-foreground text-background" data-testid="link-view-bag">{t.viewBag}</Link>
-            : <p className="folio-ui flex min-h-[48px] items-center text-center">{over ? t.release : t.dropHere}</p>}
+            : <div className="min-h-[48px]" />}
         </aside>
       )}
       {dragged && (
         <div
           ref={ghost}
-          className="fitting-ghost"
+          className={`fitting-ghost ${removing ? 'is-removing' : ''}`}
           style={{ transform: `translate(${point.current.x}px, ${point.current.y}px) translate(-50%, -50%)` }}
           data-testid="drag-ghost"
         >
@@ -175,6 +202,24 @@ function useDrag() {
   const drag = useContext(DragContext);
   if (!drag) throw new Error('Product drag hooks must be used inside ProductDragProvider');
   return drag;
+}
+
+/** The mannequin with garments that can be dragged off it. */
+export function FittingMannequin({ className }: { className?: string }) {
+  const { press, dragged } = useDrag();
+  const grab = (e: ReactPointerEvent, { brandId, product, size, key }: BagEntry) => press(e, { brandId, product, size, wornKey: key });
+  return <Mannequin className={className} onGrab={grab} lifted={dragged?.wornKey} />;
+}
+
+/** One line saying what dropping, or dragging next, will do. */
+export function FittingHint({ className = '' }: { className?: string }) {
+  const { dragged, over } = useDrag();
+  const { t } = useI18n();
+  const dressed = useBag().entries.some((e) => e.worn);
+  const text = dragged
+    ? dragged.wornKey ? (over ? t.dragOut : t.releaseRemove) : (over ? t.release : t.dropHere)
+    : dressed ? t.dragOut : '';
+  return <p className={`folio-ui min-h-[1.5em] text-center ${dragged ? '' : 'text-muted-foreground'} ${className}`} data-testid="text-fitting-hint">{text}</p>;
 }
 
 export const useAddToBag = () => useDrag().addToBag;

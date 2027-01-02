@@ -1,6 +1,6 @@
 import { Link } from 'wouter';
 import { GarmentThumb } from '@/components/fitting/garment';
-import { Mannequin } from '@/components/fitting/mannequin';
+import { FITTING_ZONE, FittingHint, FittingMannequin } from '@/components/fitting/product-drag';
 import { getBrand } from '@/data/brands';
 import { mannequins } from '@/data/mannequins';
 import { formatPrice } from '@/data/products';
@@ -17,8 +17,9 @@ export default function BagPage() {
   return (
     <section aria-labelledby="bag-title" className="folio-shell pt-[var(--folio-space-3)]" data-testid="section-bag">
       <div className="grid grid-cols-1 gap-x-[var(--folio-space-5)] gap-y-[var(--folio-space-4)] md:grid-cols-2">
-        <div className="relative bg-muted md:sticky md:top-[var(--folio-space-2)] md:self-start">
-          <Mannequin className="mx-auto h-[68svh] w-full py-4 md:h-[calc(100svh-7rem)]" />
+        <div {...FITTING_ZONE} className="relative bg-muted md:sticky md:top-[var(--folio-space-2)] md:self-start">
+          <FittingMannequin className="mx-auto h-[66svh] w-full pt-4 md:h-[calc(100svh-9.5rem)]" />
+          <FittingHint className="pb-4 pt-2" />
           <fieldset className="absolute left-4 top-4">
             <legend className="folio-ui text-muted-foreground">{t.women}</legend>
             <div className="mt-2 flex flex-col gap-2">

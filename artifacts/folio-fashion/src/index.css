@@ -549,14 +549,19 @@ a.folio-frame.hero-art:focus-visible { outline: 2px solid #fff; outline-offset: 
 .product-info[open] > summary::after { content: '\2212'; }
 
 /* virtual fitting */
+:root { --fitting-dock-width: min(400px, 42vw); }
+/* The open dock takes its own space instead of covering the products. */
+@media (min-width: 1024px) { .is-docked { padding-right: var(--fitting-dock-width); } }
+@media (max-width: 767px) { .is-docked { padding-bottom: 52svh; } }
 .fitting-handle { cursor: grab; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
 .fitting-ghost { position: fixed; left: 0; top: 0; z-index: 60; pointer-events: none; opacity: 0.9; filter: drop-shadow(0 8px 14px rgb(0 0 0 / 0.25)); }
 .fitting-dock {
-  position: fixed; inset: 0 0 0 auto; z-index: 50; width: min(400px, 42vw);
+  position: fixed; inset: 0 0 0 auto; z-index: 50; width: var(--fitting-dock-width);
   display: flex; flex-direction: column; align-items: center; padding: var(--folio-space-3);
   background: hsl(var(--popover)); border-left: var(--folio-border-width) solid var(--folio-hairline);
   animation: fitting-dock-in var(--folio-duration) var(--folio-ease);
 }
+.fitting-ghost.is-removing { opacity: 0.45; }
 .fitting-dock.is-over { background: hsl(var(--muted)); }
 @keyframes fitting-dock-in { from { transform: translateX(100%); } }
 @media (max-width: 767px) {

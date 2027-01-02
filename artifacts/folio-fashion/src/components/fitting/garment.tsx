@@ -101,7 +101,13 @@ export function Garment({ product, size = 'S', under = false }: { product: Produ
   const ease = under && !product.fittingImage ? 0.84 : EASE[size] ?? 1;
   const transform = ease === 1 ? undefined : `translate(${200 * (1 - ease)} 0) scale(${ease} 1)`;
   if (product.fittingImage) {
-    return <image href={asset(product.fittingImage)} width="400" height="1000" transform={transform} />;
+    return (
+      <g transform={transform}>
+        <image href={asset(product.fittingImage)} width="400" height="1000" pointerEvents="none" />
+        {/* Grab area: the image's transparent parts must not cover the garments beneath. */}
+        {[DRAWINGS[product.type].body, ...(under ? [] : DRAWINGS[product.type].sleeves ?? [])].map((d) => <path key={d} d={d} fill="transparent" />)}
+      </g>
+    );
   }
 
   const { sleeves = [], body, flaps = [], lines, buttons = [] } = DRAWINGS[product.type];
