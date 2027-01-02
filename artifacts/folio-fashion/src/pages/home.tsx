@@ -14,10 +14,12 @@ export default function Home() {
           <p className="folio-ui hero-caption" data-testid="text-hero-caption">{hero.caption}</p>
         </div>
       </section>
-      <div className="folio-shell pt-[var(--folio-space-6)]">
-        <p className="folio-ui text-muted-foreground">Issue 00 &mdash; {list.length} designers</p>
+      <div className="cover-sheet" data-testid="section-sheet">
+        <div className="folio-shell pt-[var(--folio-space-6)]">
+          <p className="folio-ui text-muted-foreground">Issue 00 &mdash; {list.length} designers</p>
+        </div>
+        {list.map((b, i) => <BrandSection key={b.id} brand={b} index={i} />)}
       </div>
-      {list.map((b, i) => <BrandSection key={b.id} brand={b} index={i} />)}
     </>
   );
 }

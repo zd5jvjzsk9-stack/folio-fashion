@@ -12,7 +12,10 @@ export function Layout({ children }: { children: ReactNode }) {
       <a href="#main" className="folio-ui sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:bg-popover focus:p-3">Skip to content</a>
       <SiteHeader overlay={isHome} />
       <main id="main" className="flex-1">{children}</main>
-      <SiteFooter />
+      {/* On home the footer must also cover the pinned header. */}
+      <div className={isHome ? 'cover-sheet' : undefined}>
+        <SiteFooter />
+      </div>
     </div>
   );
 }

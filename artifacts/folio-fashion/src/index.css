@@ -474,10 +474,13 @@ html { scroll-behavior: auto; }
 body { font-family: var(--folio-font-ui); }
 
 .folio-shell { width: 100%; max-width: var(--folio-max-width); margin-inline: auto; padding-inline: var(--folio-gutter); }
-.hero-cover { width: 100%; }
-.hero-stage { width: 100%; }
+/* Home cover: the hero stays pinned while .cover-sheet slides up over it. */
+.hero-cover { position: sticky; top: 0; z-index: 0; width: 100%; height: 100vh; height: 100svh; }
+.hero-stage { width: 100%; height: 100%; }
+.cover-sheet { display: flow-root; position: relative; z-index: 10; background: hsl(var(--background)); }
 .folio-header-overlay {
-  position: absolute;
+  position: fixed;
+  z-index: 5; /* above the hero, below .cover-sheet */
   inset: 0 0 auto;
   width: 100%;
   max-width: none;
@@ -522,7 +525,7 @@ body { font-family: var(--folio-font-ui); }
 /* image frame: hover is a slight opacity dip only */
 .folio-frame { display: block; position: relative; overflow: hidden; background: hsl(var(--muted)); }
 .folio-frame img { display: block; width: 100%; height: 100%; object-fit: cover; transition: opacity var(--folio-duration) var(--folio-ease), transform var(--folio-duration) var(--folio-ease); }
-.folio-frame.hero-art img { object-fit: contain; }
+.folio-frame.hero-art { width: 100%; height: 100%; }
 a.folio-frame:hover img { opacity: 0.9; transform: scale(1.012); }
 a.folio-frame:focus-visible { outline: var(--folio-border-width) solid hsl(var(--foreground)); outline-offset: 6px; }
 

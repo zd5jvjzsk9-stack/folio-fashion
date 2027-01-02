@@ -43,8 +43,13 @@ export function SiteHeader({ overlay = false }: { overlay?: boolean }) {
     if (e.key === 'Tab' && !e.shiftKey && i === links.length - 1) setOpen(false);
   };
 
+  // The pinned overlay header ends up behind the page; bring it back for keyboard users.
+  const revealOnFocus = (e: React.FocusEvent<HTMLElement>) => {
+    if (overlay && window.scrollY > 0 && e.target.matches(':focus-visible')) window.scrollTo(0, 0);
+  };
+
   return (
-    <header className={`folio-shell z-20 flex items-center justify-between py-3 ${overlay ? 'folio-header-overlay' : 'relative'}`} data-testid="header-site">
+    <header onFocus={revealOnFocus} className={`folio-shell z-20 flex items-center justify-between py-3 ${overlay ? 'folio-header-overlay' : 'relative'}`} data-testid="header-site">
       <Link href="/" className="folio-header-ink folio-focus inline-flex min-h-[44px] items-center folio-display text-[1.75rem]" aria-label="FOLIO, home" data-testid="link-wordmark">
         FOLIO
       </Link>
