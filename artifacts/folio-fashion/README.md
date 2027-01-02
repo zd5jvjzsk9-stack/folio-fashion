@@ -8,7 +8,7 @@ Presentation-first homepage for FOLIO, a fashion magazine / independent multibra
 - `src/components/folio/site-header.tsx` — header (normal on inner pages; on home it is pinned with the hero and the page slides over it): wordmark left, hamburger right, dropdown nav beneath button. Closes on toggle, outside pointer, Escape (returns focus to button), selection and route change. `aria-expanded`/`aria-controls`/`aria-current`, arrow/Home/End keys, 44px targets.
 - `src/components/folio/editorial-image.tsx` — `<picture>` with separate mobile/desktop source, aspect ratio and focal point; eager + `fetchpriority=high` for the hero, lazy otherwise; text fallback on load error; whole image is a labelled link.
 - `src/components/folio/brand-section.tsx` — renders one brand from config onto a 12-col grid using size/alignment/spacing.
-- `src/pages/home.tsx` — full-viewport hero pinned with `position: sticky`, then a `.cover-sheet` with the brand sections (sorted by `sortPosition`) that slides up over it on scroll.
+- `src/pages/home.tsx` — full-viewport hero pinned with `position: sticky`, then a `.cover-sheet` with the brand sections (sorted by `sortPosition`) that slides up over it on scroll. `src/hooks/use-cover-snap.ts` completes that slide after a small scroll in either direction.
 - `src/pages/coming-soon.tsx` — honest placeholders for future routes and `/designers/:id`.
 
 ## Editing data
