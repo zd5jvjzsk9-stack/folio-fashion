@@ -1,6 +1,6 @@
 # FOLIO — frontend
 
-Presentation-first homepage for FOLIO, a fashion magazine / independent multibrand boutique. Frontend only; no backend, catalog, auth, cart or checkout.
+Presentation-first homepage for FOLIO, a fashion magazine / independent multibrand boutique. Frontend only; brand pages show a placeholder product grid; no backend, auth, cart or checkout.
 
 ## Architecture
 - `src/App.tsx` — Wouter router using `import.meta.env.BASE_URL` as base (prefix-aware). Routes: `/`, `/shop`, `/designers`, `/designers/:id`, `/styling-room`, `/account`, 404.
@@ -9,11 +9,13 @@ Presentation-first homepage for FOLIO, a fashion magazine / independent multibra
 - `src/components/folio/editorial-image.tsx` — `<picture>` with separate mobile/desktop source, aspect ratio and focal point; eager + `fetchpriority=high` for the hero, lazy otherwise; text fallback on load error; whole image is a labelled link.
 - `src/components/folio/brand-section.tsx` — renders one brand from config onto a 12-col grid using size/alignment/spacing.
 - `src/pages/home.tsx` — full-viewport hero pinned with `position: sticky`, then a `.cover-sheet` with the brand sections (sorted by `sortPosition`) that slides up over it on scroll. `src/hooks/use-cover-snap.ts` completes that slide after a small scroll in either direction.
-- `src/pages/coming-soon.tsx` — honest placeholders for future routes and `/designers/:id`.
+- `src/pages/coming-soon.tsx` — honest placeholders for future routes.
+- `src/pages/designer.tsx` — brand shop page (`/designers/:id`): product grid, 2/3/4 columns. Every homepage photo, the hero included, links to one.
 
 ## Editing data
 - Brands: `src/data/brands.ts` (typed `Brand`: id, name, origin, desktopImage/mobileImage {src, aspect, focus}, alt, destination, size `small|medium|large|full`, alignment `left|center|right`, spacing `tight|normal|generous|vast`, sortPosition, optional copy and collection — kept as data, not shown on the homepage). Add an object; no UI changes needed.
-- Hero: `src/data/hero.ts`.
+- Hero: `src/data/hero.ts` (`destination` is the brand page it opens).
+- Products: `src/data/products.ts`, per brand id. Currently all placeholders with empty image frames; no product detail, cart or checkout.
 
 ## Tokens
 All `--folio-*` variables at the bottom of `src/index.css`: type (fonts, sizes, tracking), spacing scale, max width, gutter, grid columns/gap, border, timing, touch target. Palette is the neutral HSL block in `:root`. Reduced motion disables transitions.

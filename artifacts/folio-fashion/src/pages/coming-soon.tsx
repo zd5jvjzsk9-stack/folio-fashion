@@ -1,5 +1,4 @@
-import { Link, useParams } from 'wouter';
-import { getBrand } from '@/data/brands';
+import { Link } from 'wouter';
 
 const COPY: Record<string, { title: string; note: string }> = {
   shop: { title: 'Shop', note: 'The boutique is not open yet. No products are listed and nothing can be purchased.' },
@@ -11,18 +10,6 @@ const COPY: Record<string, { title: string; note: string }> = {
 export function ComingSoon({ section }: { section: keyof typeof COPY }) {
   const c = COPY[section];
   return <Placeholder kicker="Coming soon" title={c.title} note={c.note} />;
-}
-
-export function DesignerPlaceholder() {
-  const { id } = useParams<{ id: string }>();
-  const brand = getBrand(id ?? '');
-  return (
-    <Placeholder
-      kicker={brand ? `Coming soon / ${brand.origin}` : 'Designer not found'}
-      title={brand?.name ?? 'Unknown designer'}
-      note={brand ? 'This designer\u2019s page is in preparation: story, collection and pieces arrive with the first issue.' : 'We do not have a designer at this address.'}
-    />
-  );
 }
 
 function Placeholder({ kicker, title, note }: { kicker: string; title: string; note: string }) {

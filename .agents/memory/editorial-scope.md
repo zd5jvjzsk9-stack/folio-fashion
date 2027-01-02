@@ -9,7 +9,7 @@ The user wants a digital fashion magazine combined with a modern independent mul
 
 **How to apply:** Preserve an image-led surreal opening, negative space, and varied asymmetric brand stories rather than introducing product grids or large promotional slogans.
 
-Current development scope is the main homepage. Product lists, product details, signup, login, cart, checkout, and 3D mannequin styling are for later stages. Future destinations must be honestly labeled coming soon.
+Current development scope is the main homepage and, at the user's request, a product grid on each brand's page (photos left empty for now). Product details, signup, login, cart, checkout, and 3D mannequin styling are for later stages. Future destinations must be honestly labeled coming soon.
 
 **Why:** The user explicitly limited this phase and asked not to imply unbuilt functionality exists.
 

@@ -5,7 +5,9 @@
 export const hero = {
   desktop: { src: 'images/hero-fashion.webp', aspect: '1915 / 821', focus: '55% 50%' },
   mobile: { src: 'images/hero-fashion.webp', aspect: '1915 / 821', focus: '56% 50%' },
-  alt: 'A full-length model in a black double-breasted hooded jacket and wide-leg trousers stands in a bright atelier doorway, with a windowed workroom on the left and a dark door on the right.',
+  /** Brand shop page the cover opens. */
+  destination: '/designers/vire',
+  alt: 'Viré: A full-length model in a black double-breasted hooded jacket and wide-leg trousers stands in a bright atelier doorway, with a windowed workroom on the left and a dark door on the right.',
 };
 
 export const asset = (src: string) => `${import.meta.env.BASE_URL.replace(/\/$/, '')}/${src}`;

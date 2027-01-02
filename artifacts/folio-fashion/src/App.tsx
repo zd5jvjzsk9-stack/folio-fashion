@@ -2,7 +2,8 @@ import { type ReactNode, useEffect } from 'react';
 import { ErrorBoundary } from '@/components/error-boundary';
 import NotFound from '@/pages/not-found';
 import Home from '@/pages/home';
-import { ComingSoon, DesignerPlaceholder } from '@/pages/coming-soon';
+import Designer from '@/pages/designer';
+import { ComingSoon } from '@/pages/coming-soon';
 import { Layout } from '@/components/folio/layout';
 import { getBrand } from '@/data/brands';
 import { Route, Switch, useLocation, Router as WouterRouter } from 'wouter';
@@ -15,7 +16,7 @@ function Router() {
           <Route path="/" component={Home} />
           <Route path="/shop">{() => <ComingSoon section="shop" />}</Route>
           <Route path="/designers">{() => <ComingSoon section="designers" />}</Route>
-          <Route path="/designers/:id" component={DesignerPlaceholder} />
+          <Route path="/designers/:id" component={Designer} />
           <Route path="/styling-room">{() => <ComingSoon section="styling-room" />}</Route>
           <Route path="/account">{() => <ComingSoon section="account" />}</Route>
           <Route component={NotFound} />
@@ -42,7 +43,7 @@ function ScrollTop() {
       '/account': 'Account — Coming soon',
     };
     const brand = location.startsWith('/designers/') ? getBrand(location.split('/')[2] ?? '') : undefined;
-    const name = titles[location] ?? (brand ? `${brand.name} — Coming soon` : 'Page not found');
+    const name = titles[location] ?? (brand ? brand.name : 'Page not found');
     const title = `FOLIO — ${name}`;
     const description = location === '/'
       ? 'An independent fashion magazine and boutique. Discover four fictional designers through original editorial art.'

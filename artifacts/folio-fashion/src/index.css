@@ -511,7 +511,9 @@ body { font-family: var(--folio-font-ui); }
 .folio-frame img { display: block; width: 100%; height: 100%; object-fit: cover; transition: opacity var(--folio-duration) var(--folio-ease), transform var(--folio-duration) var(--folio-ease); }
 .folio-frame.hero-art { width: 100%; height: 100%; }
 a.folio-frame:hover img { opacity: 0.9; transform: scale(1.012); }
+a.folio-frame.hero-art:hover img { opacity: 1; transform: none; }
 a.folio-frame:focus-visible { outline: var(--folio-border-width) solid hsl(var(--foreground)); outline-offset: 6px; }
+a.folio-frame.hero-art:focus-visible { outline: 2px solid #fff; outline-offset: -8px; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: 0ms !important; animation-duration: 0ms !important; }
