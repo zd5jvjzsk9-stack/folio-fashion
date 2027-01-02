@@ -3,29 +3,46 @@
  * Everything here is a placeholder. To fill one in, set `name`, `price` (KRW),
  * the texts and `images` (paths relative to /public, the first is also used in
  * the grid). Missing images show empty frames, a missing price "Price TBC".
+ *
+ * `type` decides where the garment sits on the mannequin. Until a product has a
+ * `fittingImage`, the mannequin wears a drawing of that type in `color`.
  */
+export type GarmentType = 'coat' | 'jacket' | 'shirt' | 'knit' | 'tank' | 'trousers' | 'skirt' | 'dress';
+export type Slot = 'outer' | 'top' | 'bottom' | 'dress';
+
+export const SLOT: Record<GarmentType, Slot> = {
+  coat: 'outer', jacket: 'outer', shirt: 'top', knit: 'top', tank: 'top', trousers: 'bottom', skirt: 'bottom', dress: 'dress',
+};
+
 export interface Product {
   id: string;
   name: string;
+  type: GarmentType;
+  color: string;
   price?: number;
   images?: string[];
+  /** Transparent PNG or WebP on the mannequin's canvas (400 x 1000), garment already in position. */
+  fittingImage?: string;
   sizes: string[];
   details?: string;
   fit?: string;
   shipping?: string;
 }
 
-const placeholders = (count: number): Product[] =>
-  Array.from({ length: count }, (_, i) => {
-    const n = String(i + 1).padStart(2, '0');
-    return { id: n, name: `Product ${n}`, sizes: ['S', 'M', 'L'] };
-  });
+const PIECES: [GarmentType, string][] = [
+  ['coat', 'Coat'], ['jacket', 'Jacket'], ['shirt', 'Shirt'], ['knit', 'Knit'],
+  ['trousers', 'Trousers'], ['skirt', 'Skirt'], ['dress', 'Dress'], ['tank', 'Tank top'],
+];
+
+/** One placeholder per garment type; `colors` follows the order of PIECES. */
+const placeholders = (colors: string[]): Product[] =>
+  PIECES.map(([type, name], i) => ({ id: String(i + 1).padStart(2, '0'), name, type, color: colors[i], sizes: ['S', 'M', 'L'] }));
 
 const products: Record<string, Product[]> = {
-  'ossuary-atelier': placeholders(8),
-  halde: placeholders(8),
-  vire: placeholders(8),
-  mauna: placeholders(8),
+  'ossuary-atelier': placeholders(['#3f5468', '#587590', '#c3ced6', '#8097aa', '#2f3d4b', '#6b88a1', '#58758f', '#dde3e7']),
+  halde: placeholders(['#a97b35', '#c49a52', '#eee3cb', '#d6b572', '#8a6a3a', '#c99b45', '#bd8c38', '#e6d3a8']),
+  vire: placeholders(['#232326', '#2e2e33', '#e9e8e4', '#4a4a50', '#1f1f22', '#36363b', '#28282c', '#c9c8c4']),
+  mauna: placeholders(['#5c2a20', '#7f3a2a', '#e2d2c6', '#8d3f2c', '#4a332c', '#9a5540', '#7a3324', '#c99a86']),
 };
 
 export const getProducts = (brandId: string): Product[] => products[brandId] ?? [];

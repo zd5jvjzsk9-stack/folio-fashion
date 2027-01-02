@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Link, useParams } from 'wouter';
+import { useAddToBag, useDragHandle } from '@/components/fitting/product-drag';
 import { getBrand } from '@/data/brands';
 import { asset } from '@/data/hero';
 import { formatPrice, getProduct } from '@/data/products';
@@ -7,14 +8,17 @@ import NotFound from '@/pages/not-found';
 
 const EMPTY_FRAMES = 4;
 
-/** Product detail: photo gallery beside the buying panel. Nothing can be bought yet. */
+/** Product detail: photo gallery beside the buying panel. Adding to the bag dresses the mannequin; there is no checkout yet. */
 export default function ProductPage() {
   const { id = '', productId = '' } = useParams<{ id: string; productId: string }>();
-  const [size, setSize] = useState<string>();
+  const [chosenSize, setSize] = useState<string>();
+  const dragHandle = useDragHandle();
+  const addToBag = useAddToBag();
   const brand = getBrand(id);
   const product = getProduct(id, productId);
   if (!brand || !product) return <NotFound />;
 
+  const size = chosenSize ?? product.sizes[0];
   const photos: (string | undefined)[] = product.images?.length ? product.images : Array(EMPTY_FRAMES).fill(undefined);
   const info = [
     { title: 'Details', text: product.details },
@@ -28,8 +32,8 @@ export default function ProductPage() {
         {/* Phones swipe sideways; wider screens show a two-column grid. */}
         <ul className="product-gallery" tabIndex={0} aria-label="Product photos" data-testid="list-photos">
           {photos.map((src, i) => (
-            <li key={src ?? i} className="folio-frame aspect-[3/4]">
-              {src && <img src={asset(src)} alt={`${product.name}, photo ${i + 1}`} loading={i ? 'lazy' : 'eager'} />}
+            <li key={src ?? i} {...dragHandle(brand.id, product, size)} className="fitting-handle folio-frame aspect-[3/4]">
+              {src && <img src={asset(src)} alt={`${product.name}, photo ${i + 1}`} loading={i ? 'lazy' : 'eager'} draggable={false} />}
             </li>
           ))}
         </ul>
@@ -51,8 +55,8 @@ export default function ProductPage() {
             </div>
           </fieldset>
 
-          <button type="button" disabled className="folio-ui mt-[var(--folio-space-3)] min-h-[52px] w-full cursor-not-allowed bg-muted text-muted-foreground" data-testid="button-buy">
-            Available soon
+          <button type="button" onClick={() => addToBag({ brandId: brand.id, product, size })} className="folio-ui folio-focus mt-[var(--folio-space-3)] min-h-[52px] w-full bg-foreground text-background hover:opacity-85" data-testid="button-add">
+            Add to bag and try on
           </button>
 
           <div className="mt-[var(--folio-space-4)] border-b border-[color:var(--folio-hairline)]">

@@ -1,16 +1,19 @@
 import { useEffect, useId, useRef, useState } from 'react';
+import { ShoppingBag } from 'lucide-react';
 import { Link, useLocation } from 'wouter';
+import { useBag } from '@/lib/bag';
 
 const NAV = [
   { label: 'Home', href: '/' },
   { label: 'Shop', href: '/shop' },
   { label: 'Designers', href: '/designers' },
-  { label: 'Styling Room', href: '/styling-room' },
+  { label: 'Bag', href: '/bag' },
   { label: 'Account', href: '/account' },
 ];
 
 export function SiteHeader({ overlay = false }: { overlay?: boolean }) {
   const [open, setOpen] = useState(false);
+  const count = useBag().entries.length;
   const [location] = useLocation();
   const menuId = useId();
   const wrapRef = useRef<HTMLDivElement>(null);
@@ -53,7 +56,11 @@ export function SiteHeader({ overlay = false }: { overlay?: boolean }) {
       <Link href="/" className="folio-header-ink folio-focus inline-flex min-h-[44px] items-center folio-display text-[1.75rem]" aria-label="FOLIO, home" data-testid="link-wordmark">
         FOLIO
       </Link>
-      <div ref={wrapRef} className="relative">
+      <div ref={wrapRef} className="relative flex items-center">
+        <Link href="/bag" aria-label={`Bag, ${count} ${count === 1 ? 'item' : 'items'}`} className={`folio-focus folio-ui inline-flex h-[44px] min-w-[44px] items-center justify-center gap-1.5 ${overlay ? 'folio-header-ink' : ''}`} data-testid="link-bag">
+          <ShoppingBag aria-hidden="true" size={20} strokeWidth={1} />
+          {count > 0 && <b className="font-normal" data-testid="text-bag-count">{count}</b>}
+        </Link>
         <button
           ref={buttonRef}
           type="button"

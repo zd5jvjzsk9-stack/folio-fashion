@@ -8,7 +8,10 @@ import { ComingSoon } from '@/pages/coming-soon';
 import { Layout } from '@/components/folio/layout';
 import { getBrand } from '@/data/brands';
 import { getProduct } from '@/data/products';
-import { Route, Switch, useLocation, Router as WouterRouter } from 'wouter';
+import { BagProvider } from '@/lib/bag';
+import { ProductDragProvider } from '@/components/fitting/product-drag';
+import BagPage from '@/pages/bag';
+import { Redirect, Route, Switch, useLocation, Router as WouterRouter } from 'wouter';
 
 function Router() {
   return (
@@ -20,7 +23,8 @@ function Router() {
           <Route path="/designers">{() => <ComingSoon section="designers" />}</Route>
           <Route path="/designers/:id" component={Designer} />
           <Route path="/designers/:id/:productId" component={ProductPage} />
-          <Route path="/styling-room">{() => <ComingSoon section="styling-room" />}</Route>
+          <Route path="/styling-room"><Redirect to="/bag" replace /></Route>
+          <Route path="/bag" component={BagPage} />
           <Route path="/account">{() => <ComingSoon section="account" />}</Route>
           <Route component={NotFound} />
         </Switch>
@@ -42,7 +46,7 @@ function ScrollTop() {
       '/': 'Independent Fashion',
       '/shop': 'Shop — Coming soon',
       '/designers': 'Designers — Coming soon',
-      '/styling-room': 'Styling Room — Coming soon',
+      '/bag': 'Bag',
       '/account': 'Account — Coming soon',
     };
     const [, root, brandId = '', productId] = location.split('/');
@@ -69,7 +73,11 @@ function App() {
   return (
     <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, '')}>
       <ScrollTop />
-      <Router />
+      <BagProvider>
+        <ProductDragProvider>
+          <Router />
+        </ProductDragProvider>
+      </BagProvider>
     </WouterRouter>
   );
 }

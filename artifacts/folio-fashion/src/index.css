@@ -531,6 +531,23 @@ a.folio-frame.hero-art:focus-visible { outline: 2px solid #fff; outline-offset: 
 .product-info > summary::after { content: '+'; }
 .product-info[open] > summary::after { content: '\2212'; }
 
+/* virtual fitting */
+.fitting-handle { cursor: grab; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.fitting-ghost { position: fixed; left: 0; top: 0; z-index: 60; pointer-events: none; opacity: 0.9; filter: drop-shadow(0 8px 14px rgb(0 0 0 / 0.25)); }
+.fitting-dock {
+  position: fixed; inset: 0 0 0 auto; z-index: 50; width: min(400px, 42vw);
+  display: flex; flex-direction: column; align-items: center; padding: var(--folio-space-3);
+  background: hsl(var(--popover)); border-left: var(--folio-border-width) solid var(--folio-hairline);
+  animation: fitting-dock-in var(--folio-duration) var(--folio-ease);
+}
+.fitting-dock.is-over { background: hsl(var(--muted)); }
+@keyframes fitting-dock-in { from { transform: translateX(100%); } }
+@media (max-width: 767px) {
+  .fitting-dock { inset: auto 0 0 0; width: auto; height: 52svh; padding: var(--folio-space-1) var(--folio-gutter) var(--folio-space-2); border-left: 0; border-top: var(--folio-border-width) solid var(--folio-hairline); animation-name: fitting-dock-up; }
+  @keyframes fitting-dock-up { from { transform: translateY(100%); } }
+}
+.product-size:has(:disabled) { opacity: 0.4; cursor: not-allowed; border-style: dashed; }
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: 0ms !important; animation-duration: 0ms !important; }
   a.folio-frame:hover img { transform: none; }

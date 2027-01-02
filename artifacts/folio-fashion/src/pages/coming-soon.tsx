@@ -1,9 +1,8 @@
 import { Link } from 'wouter';
 
 const COPY: Record<string, { title: string; note: string }> = {
-  shop: { title: 'Shop', note: 'The boutique is not open yet. No products are listed and nothing can be purchased.' },
+  shop: { title: 'Shop', note: 'The full shop index is not ready yet. Each brand has its own page; nothing can be purchased.' },
   designers: { title: 'Designers', note: 'The full designer index is being written.' },
-  'styling-room': { title: 'Styling Room', note: 'A room for putting pieces together. Not built yet.' },
   account: { title: 'Account', note: 'Accounts do not exist yet. There is nothing to sign in to.' },
 };
 
