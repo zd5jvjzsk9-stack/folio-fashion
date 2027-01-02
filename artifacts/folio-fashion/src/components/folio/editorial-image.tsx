@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'wouter';
+import { useI18n } from '@/lib/i18n';
 import { asset } from '@/data/hero';
 
 interface Source { src: string; aspect: string; focus?: string }
@@ -16,6 +17,7 @@ interface Props {
 
 /** Art-directed picture: separate mobile/desktop aspect and focus, error fallback. */
 export function EditorialImage({ desktop, mobile, alt, href, priority, testId, className = '' }: Props) {
+  const { t } = useI18n();
   const [failed, setFailed] = useState(false);
   const id = `ei-${testId}`;
   const style = `
@@ -25,7 +27,7 @@ export function EditorialImage({ desktop, mobile, alt, href, priority, testId, c
   `;
   const inner = failed ? (
     <span className="flex h-full w-full items-center justify-center p-6 text-center folio-ui text-muted-foreground" role="img" aria-label={alt}>
-      Image unavailable
+      {t.imageUnavailable}
     </span>
   ) : (
     <picture>

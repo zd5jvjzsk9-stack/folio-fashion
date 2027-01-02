@@ -1,4 +1,5 @@
 import { type FocusEvent, useRef } from 'react';
+import { useI18n } from '@/lib/i18n';
 import { hero } from '@/data/hero';
 import { sortedBrands } from '@/data/brands';
 import { EditorialImage } from '@/components/folio/editorial-image';
@@ -6,6 +7,7 @@ import { useCoverSnap } from '@/hooks/use-cover-snap';
 import { BrandSection } from '@/components/folio/brand-section';
 
 export default function Home() {
+  const { t, pick } = useI18n();
   const coverRef = useRef<HTMLElement>(null);
   useCoverSnap(coverRef);
   // The pinned cover can be behind the page; bring it back for keyboard users.
@@ -14,10 +16,10 @@ export default function Home() {
   };
   return (
     <>
-      <section ref={coverRef} onFocus={revealOnFocus} aria-label="Cover" className="hero-cover" data-testid="section-hero">
-        <h1 className="sr-only">FOLIO, a magazine and boutique for independent designers</h1>
+      <section ref={coverRef} onFocus={revealOnFocus} aria-label={t.cover} className="hero-cover" data-testid="section-hero">
+        <h1 className="sr-only">{t.homeHeading}</h1>
         <div className="hero-stage">
-          <EditorialImage desktop={hero.desktop} mobile={hero.mobile} alt={hero.alt} href={hero.destination} priority className="hero-art" testId="img-hero" />
+          <EditorialImage desktop={hero.desktop} mobile={hero.mobile} alt={pick(hero.alt)} href={hero.destination} priority className="hero-art" testId="img-hero" />
         </div>
       </section>
       <div className="cover-sheet" data-testid="section-sheet">

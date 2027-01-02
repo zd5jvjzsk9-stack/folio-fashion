@@ -8,6 +8,7 @@ import { ComingSoon } from '@/pages/coming-soon';
 import { Layout } from '@/components/folio/layout';
 import { getBrand } from '@/data/brands';
 import { getProduct } from '@/data/products';
+import { useI18n } from '@/lib/i18n';
 import { BagProvider } from '@/lib/bag';
 import { ProductDragProvider } from '@/components/fitting/product-drag';
 import BagPage from '@/pages/bag';
@@ -38,26 +39,25 @@ function RoutedErrorBoundary({ children }: { children: ReactNode }) {
   return <ErrorBoundary resetKey={location}>{children}</ErrorBoundary>;
 }
 
-function ScrollTop() {
+function PageMeta() {
   const [location] = useLocation();
+  const { t, pick } = useI18n();
+  useEffect(() => { window.scrollTo(0, 0); }, [location]);
   useEffect(() => {
-    window.scrollTo(0, 0);
     const titles: Record<string, string> = {
-      '/': 'Independent Fashion',
-      '/shop': 'Shop — Coming soon',
-      '/designers': 'Designers — Coming soon',
-      '/bag': 'Bag',
-      '/account': 'Account — Coming soon',
+      '/': t.homeTitle,
+      '/shop': `${t.nav.shop} — ${t.comingSoon}`,
+      '/designers': `${t.nav.designers} — ${t.comingSoon}`,
+      '/bag': t.bag,
+      '/account': `${t.nav.account} — ${t.comingSoon}`,
     };
     const [, root, brandId = '', productId] = location.split('/');
     const brand = root === 'designers' ? getBrand(brandId) : undefined;
     const product = brand && productId ? getProduct(brand.id, productId) : undefined;
-    const pageName = product ? `${brand?.name}, ${product.name}` : productId ? undefined : brand?.name;
-    const name = titles[location] ?? pageName ?? 'Page not found';
+    const pageName = product ? `${brand?.name}, ${pick(product.name)}` : productId ? undefined : brand?.name;
+    const name = titles[location] ?? pageName ?? t.notFoundTitle;
     const title = `FOLIO — ${name}`;
-    const description = location === '/'
-      ? 'An independent fashion magazine and boutique. Discover four fictional designers through original editorial art.'
-      : `${name}. FOLIO is an independent fashion editorial project. Commerce and accounts are not available yet.`;
+    const description = location === '/' ? t.homeDescription : t.pageDescription(name);
     document.title = title;
     for (const selector of ['meta[name="description"]', 'meta[property="og:description"]', 'meta[name="twitter:description"]']) {
       document.querySelector(selector)?.setAttribute('content', description);
@@ -65,14 +65,14 @@ function ScrollTop() {
     for (const selector of ['meta[property="og:title"]', 'meta[name="twitter:title"]']) {
       document.querySelector(selector)?.setAttribute('content', title);
     }
-  }, [location]);
+  }, [location, t, pick]);
   return null;
 }
 
 function App() {
   return (
     <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, '')}>
-      <ScrollTop />
+      <PageMeta />
       <BagProvider>
         <ProductDragProvider>
           <Router />

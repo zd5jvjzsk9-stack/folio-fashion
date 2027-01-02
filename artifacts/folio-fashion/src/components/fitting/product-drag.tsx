@@ -1,6 +1,7 @@
 import { createContext, type PointerEvent as ReactPointerEvent, type ReactNode, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useLocation } from 'wouter';
 import type { Product } from '@/data/products';
+import { useI18n } from '@/lib/i18n';
 import { useBag } from '@/lib/bag';
 import { GarmentThumb } from './garment';
 import { Mannequin } from './mannequin';
@@ -26,6 +27,7 @@ const DragContext = createContext<Drag | null>(null);
  */
 export function ProductDragProvider({ children }: { children: ReactNode }) {
   const bag = useBag();
+  const { t, pick } = useI18n();
   const [location] = useLocation();
   const [dragged, setDragged] = useState<Payload | null>(null);
   const [added, setAdded] = useState<Payload | null>(null);
@@ -146,13 +148,13 @@ export function ProductDragProvider({ children }: { children: ReactNode }) {
   return (
     <DragContext.Provider value={api}>
       {children}
-      <p className="sr-only" role="status">{added ? `${added.product.name}, size ${added.size}, added to your bag and put on the mannequin.` : ''}</p>
+      <p className="sr-only" role="status">{added ? t.added(pick(added.product.name), added.size) : ''}</p>
       {open && (
-        <aside ref={dock} aria-label="Bag" className={`fitting-dock ${over ? 'is-over' : ''}`} data-testid="dock-bag">
+        <aside ref={dock} aria-label={t.bag} className={`fitting-dock ${over ? 'is-over' : ''}`} data-testid="dock-bag">
           <Mannequin className="min-h-0 w-full flex-1" />
           {added
-            ? <Link href="/bag" className="folio-ui folio-focus flex min-h-[48px] w-full items-center justify-center bg-foreground text-background" data-testid="link-view-bag">View bag</Link>
-            : <p className="folio-ui flex min-h-[48px] items-center text-center">{over ? 'Release to try on' : 'Drop here to try on'}</p>}
+            ? <Link href="/bag" className="folio-ui folio-focus flex min-h-[48px] w-full items-center justify-center bg-foreground text-background" data-testid="link-view-bag">{t.viewBag}</Link>
+            : <p className="folio-ui flex min-h-[48px] items-center text-center">{over ? t.release : t.dropHere}</p>}
         </aside>
       )}
       {dragged && (

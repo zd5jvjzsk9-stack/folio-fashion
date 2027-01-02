@@ -470,6 +470,23 @@
   --folio-target: 44px;
 }
 
+/* Korean: Hangul faces, slightly larger and without wide tracking. */
+:root:lang(ko) {
+  --folio-font-display: 'Instrument Serif', 'Gowun Batang', serif;
+  --folio-font-ui: 'IBM Plex Sans KR', sans-serif; /* first, so spaces are not monospaced */
+  --folio-text-xs: 0.8125rem;
+  --folio-text-sm: 0.9375rem;
+  --folio-tracking-ui: 0.01em;
+}
+:root:lang(ko) body { word-break: keep-all; }
+
+.lang-toggle { display: flex; margin-left: 0.25rem; font-family: 'Geist Mono', ui-monospace, monospace; font-size: 0.6875rem; letter-spacing: 0.1em; }
+.lang-toggle button { min-width: 32px; height: var(--folio-target); padding-inline: 0.4rem; color: inherit; opacity: 0.5; }
+.lang-toggle button:hover, .lang-toggle button[aria-pressed='true'] { opacity: 1; }
+.lang-toggle button[aria-pressed='true'] { text-decoration: underline; text-underline-offset: 0.4em; }
+.lang-toggle button + button { position: relative; }
+.lang-toggle button + button::before { content: ''; position: absolute; left: 0; top: 50%; width: 1px; height: 0.8em; background: currentColor; opacity: 0.6; transform: translateY(-50%); }
+
 html { scroll-behavior: auto; }
 body { font-family: var(--folio-font-ui); }
 

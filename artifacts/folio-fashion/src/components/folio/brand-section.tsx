@@ -1,3 +1,4 @@
+import { useI18n } from '@/lib/i18n';
 import type { Brand } from '@/data/brands';
 import { EditorialImage } from './editorial-image';
 
@@ -16,6 +17,7 @@ const SPACE: Record<Brand['spacing'], string> = {
 };
 
 export function BrandSection({ brand }: { brand: Brand }) {
+  const { pick } = useI18n();
   const headingId = `brand-${brand.id}`;
   const span = SPAN[brand.size][brand.alignment];
   // Eleven columns starting at four would create implicit columns on phones.
@@ -31,7 +33,7 @@ export function BrandSection({ brand }: { brand: Brand }) {
           <EditorialImage
             desktop={brand.desktopImage}
             mobile={brand.mobileImage}
-            alt={`${brand.name}: ${brand.alt}`}
+            alt={`${brand.name}: ${pick(brand.alt)}`}
             href={brand.destination}
             testId={`img-brand-${brand.id}`}
           />

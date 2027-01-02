@@ -1,18 +1,21 @@
 import { useEffect, useId, useRef, useState } from 'react';
 import { ShoppingBag } from 'lucide-react';
 import { Link, useLocation } from 'wouter';
+import { useI18n } from '@/lib/i18n';
+import { LangToggle } from './lang-toggle';
 import { useBag } from '@/lib/bag';
 
 const NAV = [
-  { label: 'Home', href: '/' },
-  { label: 'Shop', href: '/shop' },
-  { label: 'Designers', href: '/designers' },
-  { label: 'Bag', href: '/bag' },
-  { label: 'Account', href: '/account' },
-];
+  { key: 'home', href: '/' },
+  { key: 'shop', href: '/shop' },
+  { key: 'designers', href: '/designers' },
+  { key: 'bag', href: '/bag' },
+  { key: 'account', href: '/account' },
+] as const;
 
 export function SiteHeader({ overlay = false }: { overlay?: boolean }) {
   const [open, setOpen] = useState(false);
+  const { t } = useI18n();
   const count = useBag().entries.length;
   const [location] = useLocation();
   const menuId = useId();
@@ -53,11 +56,11 @@ export function SiteHeader({ overlay = false }: { overlay?: boolean }) {
 
   return (
     <header onFocus={revealOnFocus} className={`folio-shell z-20 flex items-center justify-between py-3 ${overlay ? 'folio-header-overlay' : 'relative'}`} data-testid="header-site">
-      <Link href="/" className="folio-header-ink folio-focus inline-flex min-h-[44px] items-center folio-display text-[1.75rem]" aria-label="FOLIO, home" data-testid="link-wordmark">
+      <Link href="/" className="folio-header-ink folio-focus inline-flex min-h-[44px] items-center folio-display text-[1.75rem]" aria-label={t.homeLink} data-testid="link-wordmark">
         FOLIO
       </Link>
       <div ref={wrapRef} className="relative flex items-center">
-        <Link href="/bag" aria-label={`Bag, ${count} ${count === 1 ? 'item' : 'items'}`} className={`folio-focus folio-ui inline-flex h-[44px] min-w-[44px] items-center justify-center gap-1.5 ${overlay ? 'folio-header-ink' : ''}`} data-testid="link-bag">
+        <Link href="/bag" aria-label={t.bagCount(count)} className={`folio-focus folio-ui inline-flex h-[44px] min-w-[44px] items-center justify-center gap-1.5 ${overlay ? 'folio-header-ink' : ''}`} data-testid="link-bag">
           <ShoppingBag aria-hidden="true" size={20} strokeWidth={1} />
           {count > 0 && <b className="font-normal" data-testid="text-bag-count">{count}</b>}
         </Link>
@@ -66,7 +69,7 @@ export function SiteHeader({ overlay = false }: { overlay?: boolean }) {
           type="button"
           aria-expanded={open}
           aria-controls={menuId}
-          aria-label={open ? 'Close menu' : 'Open menu'}
+          aria-label={open ? t.closeMenu : t.openMenu}
           onClick={() => setOpen((o) => !o)}
           className={`folio-focus group inline-flex h-[44px] w-[44px] flex-col items-center justify-center gap-[6px] ${overlay ? 'folio-header-ink' : ''}`}
           data-testid="button-menu"
@@ -74,7 +77,8 @@ export function SiteHeader({ overlay = false }: { overlay?: boolean }) {
           <span className={`block h-px w-6 bg-foreground transition-transform duration-150 ${open ? 'translate-y-[3.5px] rotate-45' : ''}`} />
           <span className={`block h-px w-6 bg-foreground transition-transform duration-150 ${open ? '-translate-y-[3.5px] -rotate-45' : ''}`} />
         </button>
-        <nav id={menuId} aria-label="Primary" hidden={!open} className="absolute right-0 top-full mt-1 w-56 border border-[color:var(--folio-border-color)] bg-popover">
+        <LangToggle className={overlay ? 'folio-header-ink' : ''} />
+        <nav id={menuId} aria-label={t.primaryNav} hidden={!open} className="absolute right-0 top-full mt-1 w-56 border border-[color:var(--folio-border-color)] bg-popover">
           <ul onKeyDown={onMenuKey} className="py-1">
             {NAV.map((item, i) => {
               const current = item.href === '/' ? location === '/' : location.startsWith(item.href);
@@ -88,7 +92,7 @@ export function SiteHeader({ overlay = false }: { overlay?: boolean }) {
                     className="folio-ui flex min-h-[44px] items-center justify-between px-4 outline-none hover:bg-muted focus-visible:bg-muted focus-visible:underline aria-[current=page]:text-foreground text-foreground/75"
                     data-testid={`link-nav-${item.href.replace(/\//g, '') || 'home'}`}
                   >
-                    {item.label}
+                    {t.nav[item.key]}
                     {current && <span aria-hidden="true">&middot;</span>}
                   </Link>
                 </li>

@@ -1,8 +1,10 @@
+import type { Text } from '@/lib/i18n';
+
 /**
  * Products shown on each brand's shop page (/designers/:id), keyed by brand id.
  * Everything here is a placeholder. To fill one in, set `name`, `price` (KRW),
- * the texts and `images` (paths relative to /public, the first is also used in
- * the grid). Missing images show empty frames, a missing price "Price TBC".
+ * the texts (Korean and English) and `images` (paths relative to /public, the first is also used in
+ * the grid). Missing images show empty frames, a missing price "Price TBC" / "가격 미정".
  *
  * `type` decides where the garment sits on the mannequin. Until a product has a
  * `fittingImage`, the mannequin wears a drawing of that type in `color`.
@@ -16,7 +18,7 @@ export const SLOT: Record<GarmentType, Slot> = {
 
 export interface Product {
   id: string;
-  name: string;
+  name: Text;
   type: GarmentType;
   color: string;
   price?: number;
@@ -24,19 +26,19 @@ export interface Product {
   /** Transparent PNG or WebP on the mannequin's canvas (400 x 1000), garment already in position. */
   fittingImage?: string;
   sizes: string[];
-  details?: string;
-  fit?: string;
-  shipping?: string;
+  details?: Text;
+  fit?: Text;
+  shipping?: Text;
 }
 
-const PIECES: [GarmentType, string][] = [
-  ['coat', 'Coat'], ['jacket', 'Jacket'], ['shirt', 'Shirt'], ['knit', 'Knit'],
-  ['trousers', 'Trousers'], ['skirt', 'Skirt'], ['dress', 'Dress'], ['tank', 'Tank top'],
+const PIECES: [GarmentType, string, string][] = [
+  ['coat', 'Coat', '코트'], ['jacket', 'Jacket', '재킷'], ['shirt', 'Shirt', '셔츠'], ['knit', 'Knit', '니트'],
+  ['trousers', 'Trousers', '팬츠'], ['skirt', 'Skirt', '스커트'], ['dress', 'Dress', '원피스'], ['tank', 'Tank top', '슬리브리스 톱'],
 ];
 
 /** One placeholder per garment type; `colors` follows the order of PIECES. */
 const placeholders = (colors: string[]): Product[] =>
-  PIECES.map(([type, name], i) => ({ id: String(i + 1).padStart(2, '0'), name, type, color: colors[i], sizes: ['S', 'M', 'L'] }));
+  PIECES.map(([type, en, ko], i) => ({ id: String(i + 1).padStart(2, '0'), name: { en, ko }, type, color: colors[i], sizes: ['S', 'M', 'L'] }));
 
 const products: Record<string, Product[]> = {
   'ossuary-atelier': placeholders(['#3f5468', '#587590', '#c3ced6', '#8097aa', '#2f3d4b', '#6b88a1', '#58758f', '#dde3e7']),
@@ -49,4 +51,5 @@ export const getProducts = (brandId: string): Product[] => products[brandId] ?? 
 export const getProduct = (brandId: string, productId: string) => getProducts(brandId).find((p) => p.id === productId);
 
 const krw = new Intl.NumberFormat('ko-KR', { style: 'currency', currency: 'KRW' });
-export const formatPrice = (price?: number) => (price === undefined ? 'Price TBC' : krw.format(price));
+/** `pending` is shown while a product has no price. */
+export const formatPrice = (price: number | undefined, pending: string) => (price === undefined ? pending : krw.format(price));

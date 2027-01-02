@@ -1,5 +1,6 @@
 import { useId } from 'react';
 import { SLOT, type Slot } from '@/data/products';
+import { useI18n } from '@/lib/i18n';
 import { useBag } from '@/lib/bag';
 import { Garment, GarmentBack } from './garment';
 import { pair, symmetric } from './outline';
@@ -14,11 +15,12 @@ const LAYERS: Slot[] = ['bottom', 'dress', 'top', 'outer'];
 
 /** Women's S mannequin wearing everything marked as worn in the bag. */
 export function Mannequin({ className }: { className?: string }) {
+  const { t, pick } = useI18n();
   const id = useId();
   const worn = useBag().entries.filter((e) => e.worn)
     .sort((a, b) => LAYERS.indexOf(SLOT[a.product.type]) - LAYERS.indexOf(SLOT[b.product.type]));
   const hasOuter = worn.some((e) => SLOT[e.product.type] === 'outer');
-  const label = worn.length ? `Mannequin wearing ${worn.map((e) => `${e.product.name}, size ${e.size}`).join('; ')}` : 'Mannequin with nothing on';
+  const label = worn.length ? t.mannequinWearing(worn.map((e) => t.wornItem(pick(e.product.name), e.size)).join('; ')) : t.mannequinEmpty;
   const limb = (d: string) => <path key={d} d={d} fill={`url(#${id}limb)`} stroke="#8f8a82" strokeOpacity="0.45" strokeWidth="0.8" />;
 
   return (

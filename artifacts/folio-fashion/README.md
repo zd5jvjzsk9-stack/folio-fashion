@@ -15,6 +15,8 @@ Presentation-first homepage for FOLIO, a fashion magazine / independent multibra
 - `src/pages/bag.tsx` — the bag as a fitting room (`/bag`; `/styling-room` redirects here). `src/lib/bag.tsx` keeps items, sizes and what is worn in `localStorage`: one outer layer, plus either a dress or a top and a bottom. No checkout.
 - `src/components/fitting/` — `product-drag.tsx` (mouse drag, or long press on touch, onto the mannequin), `mannequin.tsx` (drawn women's S), `garment.tsx` (a placeholder drawing per garment type). Garment sizes M and L only widen the drawing; this is not a measured fit.
 
+- `src/lib/i18n.tsx` — Korean and English. Interface text is in its two dictionaries; text that belongs to data (product names, image descriptions) is `{ en, ko }` in the data files. Starts in the browser's language, and the KR/EN switch in the header is remembered.
+
 ## Editing data
 - Brands: `src/data/brands.ts` (typed `Brand`: id, name, origin, desktopImage/mobileImage {src, aspect, focus}, alt, destination, size `small|medium|large|full`, alignment `left|center|right`, spacing `tight|normal|generous|vast`, sortPosition, optional copy and collection — kept as data, not shown on the homepage). Add an object; no UI changes needed.
 - Hero: `src/data/hero.ts` (`destination` is the brand page it opens).

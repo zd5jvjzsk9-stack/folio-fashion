@@ -1,3 +1,5 @@
+import type { Text } from '@/lib/i18n';
+
 /**
  * FOLIO brand registry.
  * Edit, add or reorder brands here. UI components read this file only;
@@ -29,7 +31,7 @@ export interface Brand {
   origin: string;
   desktopImage: BrandImage;
   mobileImage: BrandImage;
-  alt: string;
+  alt: Text;
   /** Route the image links to. Usually /designers/:id */
   destination: string;
   size: BrandSize;
@@ -48,7 +50,10 @@ export const brands: Brand[] = [
     origin: 'Antwerp',
     desktopImage: { src: 'images/brand-ossuary.webp', aspect: '3 / 4', focus: '50% 40%' },
     mobileImage: { src: 'images/brand-ossuary.webp', aspect: '4 / 5', focus: '50% 35%' },
-    alt: 'A model in a pleated slate-blue garment folded like paper, standing alone in an empty concrete room lit by one window.',
+    alt: {
+      en: 'A model in a pleated slate-blue garment folded like paper, standing alone in an empty concrete room lit by one window.',
+      ko: '종이처럼 접힌 청회색 플리츠 의상을 입은 모델이 창 하나로 빛이 드는 빈 콘크리트 방에 홀로 서 있다.',
+    },
     destination: '/designers/ossuary-atelier',
     size: 'medium',
     alignment: 'right',
@@ -63,7 +68,10 @@ export const brands: Brand[] = [
     origin: 'Reykjavik',
     desktopImage: { src: 'images/brand-halde.webp', aspect: '16 / 9', focus: '50% 50%' },
     mobileImage: { src: 'images/brand-halde.webp', aspect: '1 / 1', focus: '50% 50%' },
-    alt: 'Seen from far above, a figure lies on a pale salt flat in a long trailing ochre silk dress.',
+    alt: {
+      en: 'Seen from far above, a figure lies on a pale salt flat in a long trailing ochre silk dress.',
+      ko: '멀리 위에서 내려다본 창백한 소금 사막에 긴 황토색 실크 드레스를 늘어뜨린 인물이 누워 있다.',
+    },
     destination: '/designers/halde',
     size: 'full',
     alignment: 'center',
@@ -78,7 +86,10 @@ export const brands: Brand[] = [
     origin: 'Marseille',
     desktopImage: { src: 'images/brand-vire.webp', aspect: '1 / 1', focus: '50% 50%' },
     mobileImage: { src: 'images/brand-vire.webp', aspect: '1 / 1', focus: '50% 50%' },
-    alt: 'Close crop of a hand and sleeve in deconstructed black wool tailoring with white basting stitches left visible, against a chalky wall.',
+    alt: {
+      en: 'Close crop of a hand and sleeve in deconstructed black wool tailoring with white basting stitches left visible, against a chalky wall.',
+      ko: '흰 시침질 땀이 그대로 드러난 해체주의 검정 울 재킷의 손과 소매를 분필빛 벽 앞에서 가까이 찍은 사진.',
+    },
     destination: '/designers/vire',
     size: 'small',
     alignment: 'left',
@@ -91,7 +102,10 @@ export const brands: Brand[] = [
     origin: 'Tbilisi',
     desktopImage: { src: 'images/brand-mauna.webp', aspect: '2 / 3', focus: '50% 45%' },
     mobileImage: { src: 'images/brand-mauna.webp', aspect: '3 / 4', focus: '50% 45%' },
-    alt: 'A lone figure in an oversized red-brown knitted cocoon stands in a field of fog.',
+    alt: {
+      en: 'A lone figure in an oversized red-brown knitted cocoon stands in a field of fog.',
+      ko: '커다란 적갈색 니트를 고치처럼 두른 인물이 안개 낀 들판에 홀로 서 있다.',
+    },
     destination: '/designers/mauna',
     size: 'large',
     alignment: 'center',
